@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Healthcare research palette: calm neutral surfaces + clinical forest/teal primary */
+    --surface-canvas: #f6f8fa;
+    --surface-card: #ffffff;
+    --surface-subtle: #f1f5f9;
+    --border-subtle: #dde3ea;
+    --border-strong: #c2ccd6;
+
+    --ink-primary: #1e293b;
+    --ink-secondary: #475569;
+    --ink-muted: #64748b;
+
+    --accent-primary: #0f5a4b;
+    --accent-primary-hover: #0b463a;
+    --accent-soft: #eef7f5;
+
+    --status-ok: #067647;
+    --status-ok-bg: #ecfdf3;
+    --status-warn: #b54708;
+    --status-warn-bg: #fffaeb;
+    --status-critical: #b42318;
+    --status-critical-bg: #fef3f2;
+    --status-info: #175cd3;
+    --status-info-bg: #eff8ff;
+
+    /* Legacy variable aliases preserved for existing components */
+    --gov-saffron: #d97706;
+    --gov-india-green: #0f5a4b;
+    --gov-deep-green: #0b5d1e;
+    --gov-charcoal: #1e293b;
+    --gov-ivory: #f6f8fa;
+    --gov-border: #dde3ea;
+    --gov-chakra-blue: #1e40af;
+    --gov-amber: #b54708;
+    --gov-red: #b42318;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.gov-card {
+  border-color: var(--border-subtle);
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Crisp focus accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+html.high-contrast body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.high-contrast a,
+html.high-contrast button {
+  outline-offset: 2px;
+}
+
+html.high-contrast .gov-card {
+  border-color: #0f172a !important;
+  border-width: 1.5px !important;
+  box-shadow: none !important;
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes gentle-float-delayed {
+  0%,
+  100% {
+    transform: translate3d(0, -3px, 0);
+  }
+  50% {
+    transform: translate3d(0, 5px, 0);
+  }
+}
+
+.animate-float-slow {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: gentle-float-delayed 6.5s ease-in-out infinite;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-delayed {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-break {
+    break-inside: avoid;
+  }
+  .print-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
